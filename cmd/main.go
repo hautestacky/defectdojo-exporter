@@ -48,7 +48,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	go collector.CollectMetrics(*ddURL, *ddToken, *concurrency, *interval, *timeout, *useEngagementUpdate)
+	go collector.CollectMetrics(ctx, *ddURL, *ddToken, *concurrency, *interval, *timeout, *useEngagementUpdate)
 
 	mux := http.NewServeMux()
 	registerHandlers(mux)
@@ -91,11 +91,12 @@ func registerHandlers(mux *http.ServeMux) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, err := fmt.Fprint(w, "<h2>DefectDojo Exporter</h2>")
 		if err != nil {
-			log.Fatalf("Error writing response: %v", err)
+			log.Printf("Error writing response: %v", err)
+			return
 		}
 		_, err = fmt.Fprintf(w, "<p><a href='/metrics'>/metrics</a> -  available service metrics</p>")
 		if err != nil {
-			log.Fatalf("Error writing reponse: %v", err)
+			log.Printf("Error writing response: %v", err)
 		}
 	})
 
