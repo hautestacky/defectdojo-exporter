@@ -84,7 +84,7 @@ func FetchProducts(link, token string, timeout time.Duration) ([]Product, error)
 // FetchVulnerabilities retrieves the list of findings
 func FetchVulnerabilities(product, link, token string, timeout time.Duration) ([]Finding, error) {
 	vulnerabilities := []Finding{}
-	endpoint := fmt.Sprintf("%s/api/v2/findings/?product_name=%s&limit=100", link, url.PathEscape(product))
+	endpoint := fmt.Sprintf("%s/api/v2/findings/?product_name=%s&limit=100", link, url.QueryEscape(product))
 
 	for endpoint != "" {
 		resp, err := makeRequest(endpoint, token, timeout)
