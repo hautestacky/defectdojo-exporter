@@ -3,7 +3,7 @@ apiVersion: v2
 name: defectdojo-exporter
 description: Prometheus exporter for DefectDojo
 type: application
-version: 0.1.0
-appVersion: "v2.0.9"
+version: 0.2.0
+appVersion: "v2.0.10"
 maintainers:
   - name: Dmitry Ponomaryov
